@@ -1,0 +1,81 @@
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('login-modal')">×</button>
+            <h2>Welcome Back!</h2>
+            <div class="error-message" id="login-error"></div>
+            <input type="text" id="login-username" placeholder="Username or Email" required>
+            <input type="password" id="login-password" placeholder="Password" required>
+            <button onclick="handleLogin()">Login</button>
+            <div class="auth-toggle">
+                Don't have an account? <a href="#" onclick="switchModal('login-modal', 'register-modal')">Register</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content wide">
+            <button class="modal-close" onclick="closeModal('register-modal')">×</button>
+            <h2>Join Alumni Meet 2025</h2>
+            <div class="error-message" id="register-error"></div>
+            <div class="success-message" id="register-success"></div>
+            
+            <div class="form-grid">
+                <input type="text" id="register-username" placeholder="Full Name" required>
+                <input type="email" id="register-email" placeholder="Email Address" required>
+                <input type="password" id="register-password" placeholder="Password" required>
+                <input type="password" id="register-confirm-password" placeholder="Confirm Password" required>
+                <input type="number" id="register-batch" placeholder="Graduation Year" required min="1950" max="2025">
+                <select id="register-chapter" required>
+                    <option value="">Select Chapter</option>
+                    <option value="usa-east">USA East Coast</option>
+                    <option value="usa-west">USA West Coast</option>
+                    <option value="uk-london">UK - London</option>
+                    <option value="canada-toronto">Canada - Toronto</option>
+                    <option value="india-mumbai">India - Mumbai</option>
+                    <option value="india-bangalore">India - Bangalore</option>
+                    <option value="australia-sydney">Australia - Sydney</option>
+                    <option value="singapore">Singapore</option>
+                </select>
+                <input type="text" id="register-position" placeholder="Current Position" required>
+                <input type="text" id="register-company" placeholder="Company Name" required>
+                <select id="register-industry" required class="form-full">
+                    <option value="">Select Industry</option>
+                    <option value="technology">Technology</option>
+                    <option value="finance">Finance & Banking</option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="education">Education</option>
+                    <option value="consulting">Consulting</option>
+                    <option value="manufacturing">Manufacturing</option>
+                    <option value="retail">Retail</option>
+                    <option value="media">Media & Entertainment</option>
+                    <option value="government">Government</option>
+                    <option value="nonprofit">Non-Profit</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            
+            <div class="password-strength" id="password-strength">
+                <div class="strength-bar">
+                    <div class="strength-fill" id="strength-fill"></div>
+                </div>
+                <div class="strength-text" id="strength-text">Password Strength</div>
+                <div class="password-requirements">
+                    <div class="requirement" id="req-length">• At least 8 characters</div>
+                    <div class="requirement" id="req-upper">• At least 1 uppercase letter</div>
+                    <div class="requirement" id="req-lower">• At least 1 lowercase letter</div>
+                    <div class="requirement" id="req-number">• At least 1 number</div>
+                    <div class="requirement" id="req-special">• At least 1 special character</div>
+                </div>
+            </div>
+            
+            <button onclick="handleRegister()">Create Account</button>
+            <div class="auth-toggle">
+                Already have an account? <a href="#" onclick="switchModal('register-modal', 'login-modal')">Login</a>
+            </div>
+        </div>
+    </div>
+    
+    

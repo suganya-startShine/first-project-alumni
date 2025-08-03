@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Meet 2025 - Connect. Network. Grow.</title>
+    
+    <!-- External Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+   
+    <!-- Hero Section -->
+    <div class="hero-section" id="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Alumni Meet 2025</h1>
+            <p class="hero-subtitle">Connect. Network. Grow. Your Alumni Community Awaits</p>
+            
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number">15,000+</span>
+                    <span class="hero-stat-label">Active Alumni</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">3,500+</span>
+                    <span class="hero-stat-label">Job Opportunities</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">750+</span>
+                    <span class="hero-stat-label">Businesses</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">50+</span>
+                    <span class="hero-stat-label">Chapters</span>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <button class="cta-btn primary" onclick="showRegisterModal()">Join Our Community</button>
+                <button class="cta-btn secondary" onclick="showLoginModal()">Login</button>
+            </div>
+
+            <div class="features-preview">
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <div class="feature-title">Job Portal</div>
+                    <div class="feature-desc">Discover exclusive job opportunities from alumni-owned companies and network connections</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <div class="feature-title">Alumni Network</div>
+                    <div class="feature-desc">Connect with alumni worldwide, build meaningful professional relationships</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏢</div>
+                    <div class="feature-title">Business Directory</div>
+                    <div class="feature-desc">Find and connect with alumni-owned businesses and services</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏛️</div>
+                    <div class="feature-title">Chapters</div>
+                    <div class="feature-desc">Join local and international alumni chapters in your area</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <div class="feature-title">Events & Meetups</div>
+                    <div class="feature-desc">Join exclusive alumni events, conferences, and networking meetups</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <div class="feature-title">Batch Directory</div>
+                    <div class="feature-desc">Connect with your batch mates and explore other graduation years</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('login-modal')">×</button>
+            <h2>Welcome Back!</h2>
+            <div class="error-message" id="login-error"></div>
+            <input type="text" id="login-username" placeholder="Username or Email" required>
+            <input type="password" id="login-password" placeholder="Password" required>
+            <button onclick="handleLogin()">Login</button>
+            <div class="auth-toggle">
+                Don't have an account? <a href="#" onclick="switchModal('login-modal', 'register-modal')">Register</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content wide">
+            <button class="modal-close" onclick="closeModal('register-modal')">×</button>
+            <h2>Join Alumni Meet 2025</h2>
+            <div class="error-message" id="register-error"></div>
+            <div class="success-message" id="register-success"></div>
+            
+            <div class="form-grid">
+                <input type="text" id="register-username" placeholder="Full Name" required>
+                <input type="email" id="register-email" placeholder="Email Address" required>
+                <input type="password" id="register-password" placeholder="Password" required>
+                <input type="password" id="register-confirm-password" placeholder="Confirm Password" required>
+                <input type="number" id="register-batch" placeholder="Graduation Year" required min="1950" max="2025">
+                <select id="register-chapter" required>
+                    <option value="">Select Chapter</option>
+                    <option value="usa-east">USA East Coast</option>
+                    <option value="usa-west">USA West Coast</option>
+                    <option value="uk-london">UK - London</option>
+                    <option value="canada-toronto">Canada - Toronto</option>
+                    <option value="india-mumbai">India - Mumbai</option>
+                    <option value="india-bangalore">India - Bangalore</option>
+                    <option value="australia-sydney">Australia - Sydney</option>
+                    <option value="singapore">Singapore</option>
+                </select>
+                <input type="text" id="register-position" placeholder="Current Position" required>
+                <input type="text" id="register-company" placeholder="Company Name" required>
+                <select id="register-industry" required class="form-full">
+                    <option value="">Select Industry</option>
+                    <option value="technology">Technology</option>
+                    <option value="finance">Finance & Banking</option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="education">Education</option>
+                    <option value="consulting">Consulting</option>
+                    <option value="manufacturing">Manufacturing</option>
+                    <option value="retail">Retail</option>
+                    <option value="media">Media & Entertainment</option>
+                    <option value="government">Government</option>
+                    <option value="nonprofit">Non-Profit</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            
+            <div class="password-strength" id="password-strength">
+                <div class="strength-bar">
+                    <div class="strength-fill" id="strength-fill"></div>
+                </div>
+                <div class="strength-text" id="strength-text">Password Strength</div>
+                <div class="password-requirements">
+                    <div class="requirement" id="req-length">• At least 8 characters</div>
+                    <div class="requirement" id="req-upper">• At least 1 uppercase letter</div>
+                    <div class="requirement" id="req-lower">• At least 1 lowercase letter</div>
+                    <div class="requirement" id="req-number">• At least 1 number</div>
+                    <div class="requirement" id="req-special">• At least 1 special character</div>
+                </div>
+            </div>
+            
+            <button onclick="handleRegister()">Create Account</button>
+            <div class="auth-toggle">
+                Already have an account? <a href="#" onclick="switchModal('register-modal', 'login-modal')">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard-container" id="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Alumni Meet 2025</h2>
+                <p>Your Professional Network</p>
+            </div>
+            <nav>
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active" onclick="showSection('dashboard')"><span class="icon">🏠</span>Dashboard</a></li>
+                    <li><a href="#" onclick="showSection('jobs')"><span class="icon">💼</span>Job Portal</a></li>
+                    <li><a href="#" onclick="showSection('alumni')"><span class="icon">👥</span>Alumni Network</a></li>
+                    <li><a href="#" onclick="showSection('business')"><span class="icon">🏢</span>Business Directory</a></li>
+                    <li><a href="#" onclick="showSection('chapters')"><span class="icon">🏛️</span>Chapters</a></li>
+                    <li><a href="#" onclick="showSection('batches')"><span class="icon">🎓</span>Batch Directory</a></li>
+                    <li><a href="#" onclick="showSection('events')"><span class="icon">📅</span>Events</a></li>
+                    <li><a href="#" onclick="showSection('profile')"><span class="icon">👤</span>Profile</a></li>
+                    <li><a href="#" onclick="showSection('messages')"><span class="icon">💬</span>Messages</a></li>
+                    <li><a href="#" onclick="handleLogout()"><span class="icon">🚪</span>Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="welcome-text">
+                    <h1 id="dashboard-welcome">Welcome to Alumni Meet 2025!</h1>
+                    <p>Your gateway to professional networking and opportunities</p>
+                </div>
+                <div class="user-info" id="user-info">
+                    <div class="user-avatar" id="user-avatar">AN</div>
+                    <div>
+                        <div style="font-weight: 600; color: #2c3e50;" id="user-name">Alumni Network</div>
+                        <div style="color: #7f8c8d;" id="user-position">Professional Community</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard-section">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-icon">📊</div>
+                            <div>
+                                <div class="card-title">Network Stats</div>
+                                <div class="card-subtitle">Your professional network overview</div>
+                            </div>
+                        </div>
+                        <div class="stats-row">
+                            <div class="stat-item">
+                                <span class="stat-number">150</span>
+                                <span class="stat-label">Connections</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">25</span>
+                                <span class="stat-label">Job Matches</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">12</span>
+                                <span class="stat-label">Applications</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-icon">💼</div>
+                            <div>
+                                <div class="card-title">Job Recommendations</div>
+                                <div class="card-subtitle">Personalized opportunities for you</div>
+                            </div>
+                        </div>
+                        <div class="job-listings">
+                            <div class="job-card" style="margin-bottom: 15px;">
+                                <div class="job-header">
+                                    <div>
+                                        <div class="job-title">Senior Software Engineer</div>
+                                        <div class="company-name">TechCorp Solutions</div>
+                                    </div>
+                                </div>
+                                <div class="job-meta">
+                                    <span>📍 San Francisco, CA</span>
+                                    <span>💰 $120k - $150k</span>
+                                    <span>⏰ Posted 2 days ago</span>
+                                </div>
+                                <div class="job-skills">
+                                    <span class="skill-tag">React</span>
+                                    <span class="skill-tag">Node.js</span>
+                                    <span class="skill-tag">AWS</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-icon">🏢</div>
+                            <div>
+                                <div class="card-title">Featured Businesses</div>
+                                <div class="card-subtitle">Alumni-owned businesses</div>
+                            </div>
+                        </div>
+                        <div class="business-grid" style="grid-template-columns: 1fr;">
+                            <div class="business-card">
+                                <div class="business-header">
+                                    <div class="business-logo">TC</div>
+                                    <div>
+                                        <div class="business-name">TechConsult Pro</div>
+                                        <div class="business-industry">Technology Consulting</div>
+                                    </div>
+                                </div>
+                                <div class="business-details">
+                                    <div class="business-detail">
+                                        <span class="icon">👤</span>
+                                        <span>John Smith (Batch 2015)</span>
+                                    </div>
+                                    <div class="business-detail">
+                                        <span class="icon">📍</span>
+                                        <span>San Francisco, CA</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-icon">📅</div>
+                            <div>
+                                <div class="card-title">Upcoming Events</div>
+                                <div class="card-subtitle">Don't miss these networking opportunities</div>
+                            </div>
+                        </div>
+                        <div class="event-list">
+                            <div class="event-item">
+                                <div class="event-date">
+                                    <span class="day">15</span>
+                                    <span class="month">AUG</span>
+                                </div>
+                                <div class="event-details">
+                                    <h4>Annual Alumni Reunion 2025</h4>
+                                    <p>Grand gathering at university campus</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jobs Section -->
+            <div id="jobs-section" class="hidden">
+                <div class="search-container">
+                    <h2 style="margin-bottom: 20px; color: #2c3e50;">Job Portal</h2>
+                    <div class="search-filters">
+                        <input type="text" class="search-input" id="job-search" placeholder="Search jobs, companies, or skills...">
+                        <select class="search-input" id="location-filter">
+                            <option value="">All Locations</option>
+                            <option value="remote">Remote</option>
+                            <option value="san-francisco">San Francisco</option>
+                            <option value="new-york">New York</option>
+                            <option value="seattle">Seattle</option>
+                            <option value="boston">Boston</option>
+                        </select>
+                        <select class="search-input" id="salary-filter">
+                            <option value="">All Salaries</option>
+                            <option value="50-75">$50k - $75k</option>
+                            <option value="75-100">$75k - $100k</option>
+                            <option value="100-150">$100k - $150k</option>
+                            <option value="150+">$150k+</option>
+                        </select>
+                        <button class="search-btn" onclick="searchJobs()">Search</button>
+                    </div>
+                </div>
+                <div class="job-listings" id="job-listings"></div>
+            </div>
+
+            <!-- Alumni Section -->
+            <div id="alumni-section" class="hidden">
+                <div class="search-container">
+                    <h2 style="margin-bottom: 20px; color: #2c3e50;">Alumni Network</h2>
+                    <div class="search-filters">
+                        <input type="text" class="search-input" id="alumni-search" placeholder="Search alumni by name, company, or position...">
+                        <select class="search-input" id="batch-filter">
+                            <option value="">All Batches</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                            <option value="2018">2018</option>
+                            <option value="2017">2017</option>
+                            <option value="2016">2016</option>
+                            <option value="2015">2015</option>
+                        </select>
+                        <select class="search-input" id="industry-filter">
+                            <option value="">All Industries</option>
+                            <option value="technology">Technology</option>
+                            <option value="finance">Finance</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="education">Education</option>
+                            <option value="consulting">Consulting</option>
+                        </select>
+                        <button class="search-btn" onclick="searchAlumni()">Search</button>
+                    </div>
+                </div>
+                <div class="alumni-grid" id="alumni-grid"></div>
+            </div>
+
+            <!-- Business Directory Section -->
+            <div id="business-section" class="hidden">
+                <div class="search-container">
+                    <h2 style="margin-bottom: 20px; color: #2c3e50;">Business Directory</h2>
+                    <div class="search-filters">
+                        <input type="text" class="search-input" id="business-search" placeholder="Search businesses, services, or owners...">
+                        <select class="search-input" id="business-industry-filter">
+                            <option value="">All Industries</option>
+                            <option value="technology">Technology</option>
+                            <option value="consulting">Consulting</option>
+                            <option value="finance">Finance</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="retail">Retail</option>
+                            <option value="manufacturing">Manufacturing</option>
+                            <option value="services">Professional Services</option>
+                        </select>
+                        <select class="search-input" id="business-location-filter">
+                            <option value="">All Locations</option>
+                            <option value="san-francisco">San Francisco</option>
+                            <option value="new-york">New York</option>
+                            <option value="london">London</option>
+                            <option value="singapore">Singapore</option>
+                            <option value="mumbai">Mumbai</option>
+                        </select>
+                        <button class="search-btn" onclick="searchBusinesses()">Search</button>
+                    </div>
+                </div>
+                <div class="business-grid" id="business-grid"></div>
+            </div>
+
+            <!-- Chapters Section -->
+            <div id="chapters-section" class="hidden">
+                <div class="search-container">
+                    <h2 style="margin-bottom: 20px; color: #2c3e50;">Alumni Chapters</h2>
+                    <p style="color: #7f8c8d; margin-bottom: 25px;">Connect with alumni in your region and participate in local events</p>
+                </div>
+                <div class="chapter-grid" id="chapter-grid"></div>
+            </div>
+
+            <!-- Batch Directory Section -->
+            <div id="batches-section" class="hidden">
+                <div class="search-container">
+                    <h2 style="margin-bottom: 20px; color: #2c3e50;">Batch Directory</h2>
+                    <div class="search-filters" style="grid-template-columns: 2fr 1fr auto;">
+                        <input type="text" class="search-input" id="batch-alumni-search" placeholder="Search alumni in batch...">
+                        <select class="search-input" id="batch-year-filter">
+                            <option value="">Select Batch Year</option>
+                            <option value="2024">Batch 2024</option>
+                            <option value="2023">Batch 2023</option>
+                            <option value="2022">Batch 2022</option>
+                            <option value="2021">Batch 2021</option>
+                            <option value="2020">Batch 2020</option>
+                            <option value="2019">Batch 2019</option>
+                            <option value="2018">Batch 2018</option>
+                            <option value="2017">Batch 2017</option>
+                            <option value="2016">Batch 2016</option>
+                            <option value="2015">Batch 2015</option>
+                        </select>
+                        <button class="search-btn" onclick="loadBatchAlumni()">Load Batch</button>
+                    </div>
+                </div>
+                <div id="batch-content">
+                    <div style="text-align: center; padding: 50px; color: #7f8c8d;">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">🎓</div>
+                        <h3>Select a batch year to view alumni</h3>
+                        <p>Choose from the dropdown above to explore different graduation years</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Section -->
+            <div id="events-section" class="hidden">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">📅</div>
+                        <div>
+                            <div class="card-title">All Events</div>
+                            <div class="card-subtitle">Upcoming alumni events and meetups</div>
+                        </div>
+                    </div>
+                    <div class="event-list" id="events-list"></div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profile-section" class="hidden">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">👤</div>
+                        <div>
+                            <div class="card-title">Your Profile</div>
+                            <div class="card-subtitle">Manage your alumni profile information</div>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 30px; align-items: start;">
+                        <div style="text-align: center;">
+                            <div class="alumni-avatar" id="profile-avatar" style="width: 120px; height: 120px; font-size: 2rem; margin: 0 auto 20px;"></div>
+                            <button class="search-btn" style="width: 100%;" onclick="updateProfile()">Update Photo</button>
+                        </div>
+                        <div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                                <input type="text" class="search-input" id="profile-name" placeholder="Full Name">
+                                <input type="email" class="search-input" id="profile-email" placeholder="Email" readonly>
+                                <input type="text" class="search-input" id="profile-position" placeholder="Current Position">
+                                <input type="text" class="search-input" id="profile-company" placeholder="Company">
+                                <input type="number" class="search-input" id="profile-batch" placeholder="Graduation Year">
+                                <input type="text" class="search-input" id="profile-location" placeholder="Location">
+                                <input type="tel" class="search-input" id="profile-phone" placeholder="Phone Number">
+                                <select class="search-input" id="profile-industry">
+                                    <option value="">Select Industry</option>
+                                    <option value="technology">Technology</option>
+                                    <option value="finance">Finance & Banking</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="education">Education</option>
+                                    <option value="consulting">Consulting</option>
+                                    <option value="manufacturing">Manufacturing</option>
+                                    <option value="retail">Retail</option>
+                                    <option value="media">Media & Entertainment</option>
+                                    <option value="government">Government</option>
+                                    <option value="nonprofit">Non-Profit</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <textarea class="search-input" id="profile-bio" placeholder="Bio/About yourself..." style="height: 100px; resize: vertical;"></textarea>
+                            <button class="search-btn" onclick="updateProfile()" style="margin-top: 15px;">Update Profile</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Section -->
+            <div id="messages-section" class="hidden">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">💬</div>
+                        <div>
+                            <div class="card-title">Messages</div>
+                            <div class="card-subtitle">Your conversations with alumni</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; padding: 50px; color: #7f8c8d;">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">💬</div>
+                        <h3>No messages yet</h3>
+                        <p>Start connecting with alumni to begin conversations!</p>
+                        <button class="search-btn" onclick="showSection('alumni')" style="margin-top: 20px;">Browse Alumni</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="{{ url_for('static', filename='js/supabase-client.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/jobs.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/alumni.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

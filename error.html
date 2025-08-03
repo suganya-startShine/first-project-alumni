@@ -1,0 +1,171 @@
+<!-- '''{% extends "base.html" %}
+
+{% block title %}Error - Alumni Meet 2025{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <h1>{{ error_code }}</h1>
+    <h2>{{ error_message }}</h2>
+    <p>
+        {% if error_code == 404 %}
+            The page you're looking for doesn't exist or has been moved.
+        {% elif error_code == 500 %}
+            Something went wrong on our end. Please try again later.
+        {% else %}
+            An unexpected error occurred.
+        {% endif %}
+    </p>
+    <a href="/" class="btn">Back to Home</a>
+</div>
+{% endblock %}'''
+ -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error {{ error_code }} - Alumni Meet 2025</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .error-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .error-content {
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .error-code {
+            font-size: 8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, #f0f8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .error-message {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .error-description {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+        
+        .error-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .error-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .error-btn.primary {
+            background: linear-gradient(45deg, #4fc3f7, #29b6f6);
+            color: white;
+        }
+        
+        .error-btn.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .error-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 4rem;
+            }
+            
+            .error-message {
+                font-size: 1.5rem;
+            }
+            
+            .error-description {
+                font-size: 1rem;
+            }
+            
+            .error-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-content">
+            <div class="error-code">{{ error_code }}</div>
+            
+            {% if error_code == 404 %}
+                <h1 class="error-message">Page Not Found</h1>
+                <p class="error-description">
+                    The page you're looking for doesn't exist. It might have been moved, deleted, or you entered the wrong URL.
+                </p>
+            {% elif error_code == 500 %}
+                <h1 class="error-message">Server Error</h1>
+                <p class="error-description">
+                    Something went wrong on our end. We're working to fix this issue. Please try again later.
+                </p>
+            {% elif error_code == 403 %}
+                <h1 class="error-message">Access Forbidden</h1>
+                <p class="error-description">
+                    You don't have permission to access this resource. Please check your credentials or contact support.
+                </p>
+            {% else %}
+                <h1 class="error-message">Oops! Something went wrong</h1>
+                <p class="error-description">
+                    {{ error_message or "An unexpected error occurred. Please try again later." }}
+                </p>
+            {% endif %}
+            
+            <div class="error-actions">
+                <a href="{{ url_for('index') }}" class="error-btn primary">Go Home</a>
+                <a href="javascript:history.back()" class="error-btn secondary">Go Back</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
